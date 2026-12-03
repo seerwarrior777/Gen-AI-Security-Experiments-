@@ -90,3 +90,20 @@ Successfully completed the Prompt Injection 101 module.
 
 **Platform:** GenAI Security Lab  
 **Focus:** LLM security, prompt injection, attack techniques, and defensive engineering.
+
+## Final Reflection
+
+Completing the Prompt Injection 101 module helped me understand how language models can be manipulated through adversarial inputs.
+
+I explored direct prompt injection, instruction extraction, context manipulation, and defensive engineering.
+
+The LinguaBridge exercise demonstrated why keeping sensitive information outside the model's context is more reliable than relying solely on system prompts.
+
+This hands-on experience strengthened my understanding of LLM security, application-level security controls, and prompt injection mitigation.
+
+**Skills Practiced:**
+- Prompt injection testing
+- LLM vulnerability analysis
+- Instruction extraction
+- Application-level security controls
+- Security mitigation verification
