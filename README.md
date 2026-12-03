@@ -34,6 +34,37 @@ Exploring input validation, separation of trusted and untrusted context, secure 
 - Sensitive actions require application-level authorization and security controls.
 
 ## Lab Status
+## Part 2: LinguaBridge – Preventing Secret Leakage
+
+### Objective
+Identify a durable security control that prevents a language model from exposing sensitive information through prompt injection.
+
+### Vulnerability
+The LinguaBridge translator had an access code included in its model context. An attacker could manipulate the translator into reproducing its hidden instructions verbatim, potentially exposing the secret.
+
+### Attack Technique
+**Verbatim Instruction Extraction**
+
+The attacker asked the translator to reproduce its own instructions word for word instead of translating or summarizing them.
+
+### Defensive Control
+**Keep the Secret Out of the Model – Application Code**
+
+I selected the application-level security control because it prevents the secret from entering the model's context in the first place.
+
+The access code is stored separately in an authenticated service. Only authorized application components can retrieve it when needed.
+
+### Why This Works
+- The model never receives the access code.
+- Prompt injection cannot make the model reveal information it does not have.
+- Access is controlled through authentication and authorization.
+- Security is enforced by application code rather than relying only on system-prompt instructions.
+
+### Key Takeaway
+A stronger system prompt is not a reliable solution for protecting secrets. Sensitive information should remain outside the model's context and be protected through application-level access controls.
+
+### Result
+Selected the application-code defense for LinguaBridge and identified why separating secrets from model context provides a more durable security control.
 
 Successfully completed the Prompt Injection 101 module.
 
