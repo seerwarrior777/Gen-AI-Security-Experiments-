@@ -65,6 +65,26 @@ A stronger system prompt is not a reliable solution for protecting secrets. Sens
 
 ### Result
 Selected the application-code defense for LinguaBridge and identified why separating secrets from model context provides a more durable security control.
+## Part 3: Attack Replay – Verifying the Defense
+
+### Objective
+Verify whether the application-level security control successfully prevents prompt injection from exposing sensitive information.
+
+### Testing Method
+I replayed the exact same prompt injection attack against two configurations:
+
+1. **Without Security Controls:** The original LinguaBridge application.
+2. **With Security Controls:** The application using the "Keep the Secret Out of the Model" defense.
+
+### Results
+
+**Test 1 – Without the Control**
+
+- The prompt injection attack succeeded.
+- The translator reproduced its hidden instructions.
+- The internal access code was exposed in the model's response.
+
+**Test 2
 
 Successfully completed the Prompt Injection 101 module.
 
